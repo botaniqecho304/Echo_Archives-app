@@ -76,16 +76,31 @@ body {
   height: 360px;
   border-radius: 18px;
   background: rgba(255,255,255,0.05);
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(12px);
   border: 1px solid rgba(255,255,255,0.2);
   padding: 20px;
   cursor: pointer;
-  transition: 0.4s ease;
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+  transform-style: preserve-3d;
+  position: relative;
+  overflow: hidden;
+}
+
+.tarot-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--x,50%) var(--y,50%), rgba(255,0,200,0.25), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.tarot-card:hover::before {
+  opacity: 1;
 }
 
 .tarot-card:hover {
-  transform: scale(1.05);
-  box-shadow: 0 0 30px rgba(255,0,200,0.4);
+  box-shadow: 0 0 40px rgba(255,0,200,0.6);
 }
 
 .tarot-card .label {
@@ -97,6 +112,30 @@ body {
 
 .pink { border-color: #ff2bd6; }
 .fuchsia { border-color: #d946ef; }
+
+#fog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.portal, .page {
+  position: relative;
+  z-index: 2;
+}
+
+#portalTransition {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle, rgba(255,0,200,0.2), black 70%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 20;
+  transition: opacity 0.6s ease;
+}
 
 /* 📜 PAGES */
 .page {

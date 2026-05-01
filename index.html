@@ -1,79 +1,188 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Echo Archives</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Echo Archive</title>
 
-<link rel="stylesheet" href="style.css">
+<style>
+body {
+  margin: 0;
+  background: #050508;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+/* 🌌 MOLTEN VEINS BACKGROUND */
+.veins {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255,61,141,0.15), transparent 40%),
+    radial-gradient(circle at 80% 60%, rgba(255,61,141,0.12), transparent 50%),
+    radial-gradient(circle at 50% 80%, rgba(255,61,141,0.1), transparent 60%);
+  animation: pulseVeins 6s ease-in-out infinite;
+  z-index: 0;
+}
+
+@keyframes pulseVeins {
+  0%,100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+/* HEADER */
+.header {
+  text-align: center;
+  padding-top: 40px;
+  position: relative;
+  z-index: 2;
+}
+
+.title {
+  font-size: 34px;
+  color: #ff3d8d;
+  text-shadow: 0 0 20px #ff3d8d;
+}
+
+/* PORTAL LAYOUT */
+.portal-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 80px;
+  height: 70vh;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 2;
+}
+
+/* PORTAL */
+.portal {
+  position: relative;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.4s;
+}
+
+/* SWIRL ENERGY */
+.portal::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: conic-gradient(
+    #ff3d8d,
+    #8a2be2,
+    #ff3d8d
+  );
+  animation: spin 8s linear infinite;
+  filter: blur(10px);
+}
+
+/* INNER VOID */
+.portal::after {
+  content: "";
+  position: absolute;
+  inset: 15px;
+  border-radius: 50%;
+  background: #050508;
+  box-shadow: inset 0 0 40px rgba(255,61,141,0.5);
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* TEXT INSIDE PORTAL */
+.portal-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-weight: bold;
+  color: #ff3d8d;
+  z-index: 3;
+  padding: 20px;
+  pointer-events: none;
+}
+
+/* HOVER EFFECT */
+.portal:hover {
+  transform: scale(1.1);
+}
+
+.portal:hover::before {
+  animation-duration: 3s;
+  filter: blur(14px);
+}
+
+/* CLICK ACTIVATION */
+.portal.active::before {
+  animation-duration: 1s;
+  filter: blur(18px);
+}
+
+.portal.active {
+  transform: scale(1.2);
+}
+
+/* INVISIBLE LINK */
+.portal a {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  z-index: 4;
+}
+</style>
 </head>
 
 <body>
 
-<!-- 🌿 BACKGROUND SYSTEM -->
-<div class="forest-core"></div>
-<div class="floating-spirits"></div>
-<div class="moss-veins"></div>
+<div class="veins"></div>
 
-<!-- 🌙 MAIN PORTAL -->
-<main class="portal" id="home">
+<div class="header">
+  <div class="title">ECHO ARCHIVE</div>
+</div>
 
-  <h1 class="title">Echo Archives</h1>
+<div class="portal-wrap">
 
-  <p class="subtitle">
-    A living Appalachian fae archive where the forest breathes through molten memory.
-  </p>
-
-  <div class="card-grid">
-
-    <!-- 🃏 GRIMOIRE CARD -->
-    <div class="tarot-card pink" onclick="goTo('grimoire')">
-      <div class="label">ECHO ARCANA</div>
-      <h2>The Grimoire</h2>
-      <p>Memory. Ink. Living archive of echoes.</p>
-      <span>CLICK TO DRAW</span>
-    </div>
-
-    <!-- 🃏 CROWN CARD -->
-    <div class="tarot-card fuchsia" onclick="goTo('crown')">
-      <div class="label">ECHO ARCANA</div>
-      <h2>Crown Chamber</h2>
-      <p>Embodiment. Form. Return to self.</p>
-      <span>CLICK TO DRAW</span>
-    </div>
-
+  <!-- CROWN CHAMBER -->
+  <div class="portal" onclick="activatePortal(this, 'http://drippd-n-braided-studio.square.site')">
+    <div class="portal-text">ENTER<br>CROWN CHAMBER</div>
   </div>
 
-</main>
+  <!-- GRIMOIRE -->
+  <div class="portal" onclick="activatePortal(this, 'https://botaniq-grimoire-flow.base44.app/')">
+    <div class="portal-text">ENTER<br>GRIMOIRE ECHO</div>
+  </div>
 
-<!-- 🌿 GRIMOIRE PAGE -->
-<section class="page hidden" id="grimoire">
+</div>
 
-  <h2>Echo Archives: Grimoire Layer</h2>
+<!-- 🔊 WOOSH SOUND -->
+<audio id="woosh" src="https://assets.mixkit.co/active_storage/sfx/2019/2019-preview.mp3"></audio>
 
-  <p>The ink stirs brighter in the roots. The archive recognizes you.</p>
+<script>
+function activatePortal(el, link) {
+  const sound = document.getElementById("woosh");
 
-  <a href="https://botaniq-grimoire-flow.base44.app/" target="_blank">
-    Step Into the Archive
-  </a>
+  el.classList.add("active");
+  sound.currentTime = 0;
+  sound.play();
 
-  <button onclick="goTo('home')">Return</button>
-</section>
+  setTimeout(() => {
+    window.open(link, "_blank");
+    el.classList.remove("active");
+  }, 700);
+}
+</script>
 
-<!-- 👑 CROWN PAGE -->
-<section class="page hidden" id="crown">
-
-  <h2>Echo Archives: Crown Chamber</h2>
-
-  <p>Where roots become crowns and living form is returned.</p>
-
-  <a href="http://drippd-n-braided-studio.square.site" target="_blank">
-    Enter Chamber
-  </a>
-
-  <button onclick="goTo('home')">Return</button>
-</section>
-
-<script src="script.js"></script>
 </body>
 </html>
